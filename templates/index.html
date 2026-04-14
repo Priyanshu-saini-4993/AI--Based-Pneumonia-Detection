@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Medical AI Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>🧠 Medical AI</h2>
+        <p>Dashboard</p>
+        <p>Upload Scan</p>
+        <p>Results</p>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+
+        <h1>AI Medical Image Analysis</h1>
+
+        <!-- Upload Card -->
+        <div class="card">
+            <h3>Upload Medical Image</h3>
+            <form action="/predict" method="post" enctype="multipart/form-data">
+                <input type="file" name="file" required>
+                <br><br>
+                <button type="submit">Predict</button>
+            </form>
+        </div>
+
+        <!-- Result Card -->
+        {% if prediction %}
+        <div class="card">
+            <h3>Prediction Result</h3>
+            <p class="result">{{ prediction }}</p>
+        </div>
+        {% endif %}
+
+        <!-- Graph Card -->
+        <div class="card">
+            <h3>Model Accuracy</h3>
+            <img src="{{ url_for('static', filename='accuracy_graph.png') }}" width="400">
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
