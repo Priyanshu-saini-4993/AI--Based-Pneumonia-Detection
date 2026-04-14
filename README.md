@@ -110,4 +110,4 @@ Priyanshu Saini
 
 ## ⭐ If you like this project
 Give it a ⭐ on GitHub!
-Updated project
+update by priyanshu
